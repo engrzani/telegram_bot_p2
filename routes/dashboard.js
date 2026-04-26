@@ -106,7 +106,7 @@ router.post('/profile/update', isAuthenticated, async (req, res) => {
     await User.updateProfile(userId, { full_name: name });
 
     // Log activity
-    await ActivityLog.create(userId, 'profile_update', 'Updated profile information');
+    await ActivityLog.create({ user_id: userId, action: 'profile_update', details: 'Updated profile information' });
 
     res.redirect('/dashboard/profile?message=Profile updated successfully');
   } catch (error) {
@@ -139,7 +139,7 @@ router.post('/profile/bot-settings', isAuthenticated, async (req, res) => {
     });
 
     // Log activity
-    await ActivityLog.create(userId, 'bot_settings_update', 'Updated bot settings');
+    await ActivityLog.create({ user_id: userId, action: 'bot_settings_update', details: 'Updated bot settings' });
 
     res.redirect('/dashboard/profile?message=Bot settings updated successfully');
   } catch (error) {
@@ -165,7 +165,7 @@ router.post('/profile/notifications', isAuthenticated, async (req, res) => {
     });
 
     // Log activity
-    await ActivityLog.create(userId, 'notification_update', 'Updated notification preferences');
+    await ActivityLog.create({ user_id: userId, action: 'notification_update', details: 'Updated notification preferences' });
 
     res.redirect('/dashboard/profile?message=Notification preferences updated');
   } catch (error) {
@@ -199,7 +199,7 @@ router.post('/profile/advanced-settings', isAuthenticated, async (req, res) => {
       );
     }
 
-    await ActivityLog.create(userId, 'advanced_settings_update', 'Updated proxy/CAPTCHA/Telegram settings');
+    await ActivityLog.create({ user_id: userId, action: 'advanced_settings_update', details: 'Updated proxy/CAPTCHA/Telegram settings' });
     res.redirect('/dashboard/profile?message=Advanced settings saved successfully');
   } catch (error) {
     console.error('Advanced settings error:', error);
@@ -229,7 +229,7 @@ router.post('/profile/change-password', isAuthenticated, async (req, res) => {
     await User.updatePassword(userId, hashedPassword);
 
     // Log activity
-    await ActivityLog.create(userId, 'password_change', 'Changed account password');
+    await ActivityLog.create({ user_id: userId, action: 'password_change', details: 'Changed account password' });
 
     res.redirect('/dashboard/profile?message=Password updated successfully');
   } catch (error) {

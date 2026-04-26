@@ -83,7 +83,7 @@ router.post('/user/:id/status', isAuthenticated, isAdmin, async (req, res) => {
     await User.updateLicenseStatus(userId, status, expiry);
 
     // Log the action
-    await ActivityLog.create(req.session.user.id, 'admin_update_status', `Updated user ${userId} status to ${status}`);
+    await ActivityLog.create({ user_id: req.session.user.id, action: 'admin_update_status', details: `Updated user ${userId} status to ${status}` });
 
     res.json({ success: true, message: 'User status updated' });
   } catch (error) {
@@ -134,7 +134,7 @@ router.post('/user/create', isAuthenticated, isAdmin, async (req, res) => {
       await User.updateLicenseStatus(userId, license_status, license_expiry || null);
     }
 
-    await ActivityLog.create(req.session.user.id, 'admin_create_user', `Created new user: ${email}`);
+    await ActivityLog.create({ user_id: req.session.user.id, action: 'admin_create_user', details: `Created new user: ${email}` });
 
     res.json({ success: true, message: `User ${email} created successfully`, userId });
   } catch (error) {
@@ -158,7 +158,7 @@ router.delete('/user/:id', isAuthenticated, isAdmin, async (req, res) => {
     }
 
     await db.run('DELETE FROM users WHERE id = ?', [userId]);
-    await ActivityLog.create(req.session.user.id, 'admin_delete_user', `Deleted user ID: ${userId}`);
+    await ActivityLog.create({ user_id: req.session.user.id, action: 'admin_delete_user', details: `Deleted user ID: ${userId}` });
 
     res.json({ success: true, message: 'User deleted' });
   } catch (error) {
