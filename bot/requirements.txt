@@ -1,0 +1,6 @@
+# Python 3.10+
+requests>=2.31.0
+python-dotenv>=1.0.0
+flask>=3.0.0
+playwright>=1.43.0
+# asyncio is part of the Python standard library
